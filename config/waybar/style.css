@@ -1,0 +1,215 @@
+/* colors:
+   background:         #2C2A24
+   second-background:  #3A372F
+   text:               #DDD5C4
+   borders:            #A0907A
+   focused:            #D08B57
+   focused2:           #BFAA80
+   color1:             #7699A3
+   color2:             #8D7AAE
+   color3:             #78997A
+   urgent:             #B05A5A
+*/
+
+/* font declared */
+* {
+font-family: "Iosevka Nerd Font";
+font-size: 15px;
+}
+
+#custom-openbracket,
+#custom-closebracket {
+margin: 0 5px;
+}
+
+window#waybar {
+background-color: transparent;
+border-bottom: 0;
+color: #DDD5C4;
+transition: background-color 0.5s;
+}
+
+window#waybar.hidden {
+opacity: 0.2;
+}
+
+window#waybar.empty #window {
+background-color: transparent;
+}
+
+
+/* configuring the modules */
+.modules-left {
+margin: 10px 0 0 10px;
+padding: 0 0 0 7px;
+background-color: #2C2A24;
+border: 2px solid #D08B57;
+}
+
+.modules-center {
+margin: 10px 0 0 0;
+padding: 0 10px 0 10px;
+background-color: #2C2A24;
+border: 2px solid #D08B57;
+}
+
+.modules-right {
+margin: 10px 10px 0 0;
+padding: 0 10px 0 10px;
+background-color: #2C2A24;
+border: 2px solid #D08B57;
+}
+
+
+button {
+border: none;
+}
+
+
+/* left island */
+
+#custom-arch,
+#custom-powerprofile,
+#custom-themeswitcher {
+padding-right: 10px;
+padding-left: 5px;
+font-size: 15px;
+border-radius: 8px;
+}
+
+#custom-arch:hover {
+color: #7699A3;
+}
+
+#custom-powerprofile:hover {
+color: #7699A3;
+}
+
+#custom-themeswitcher:hover {
+color: #7699A3;
+}
+
+/* workspace panel */
+#workspaces button {
+min-width: 0;
+padding: 0 8px 0 8px;
+background-color: transparent;
+color: #DDD5C4;
+border-radius: 0;
+}
+
+#workspaces button:hover {
+background-color: #3A372F;
+}
+
+#workspaces button.active {
+color: #BFAA80;
+background-color: #3A372F;
+}
+
+#workspaces button.urgent {
+background-color: #B05A5A;
+}
+
+.modules-left>widget:first-child>#workspaces {
+margin-left: 0;
+}
+
+.modules-right>widget:last-child>#workspaces {
+margin-right: 0;
+}
+
+/* media player */
+#mpris {
+margin: 0 0 0 5px;
+padding: 0 9px;
+background-color: #2C2A24;
+color: #DDD5C4;
+}
+
+#mpris.playing {
+background-color: #78997A;
+border-radius: 2px;
+color: #2C2A24;
+}
+
+
+/* center module */
+#window {
+padding: 0 5px;
+}
+
+/* Right Island */
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#custom-clipboard,
+#custom-bluetooth,
+#network {
+padding: 0 10px;
+}
+
+#clock:hover,
+#battery:hover,
+#custom-cpu:hover,
+#custom-clipboard:hover,
+#custom-bluetooth:hover,
+#network:hover,
+#idle_inhibitor:hover,
+#custom-swaync:hover,
+#backlight:hover,
+#wireplumber:hover {
+color: #7699A3;
+}
+
+#idle_inhibitor {
+padding: 0 10px 0 0;
+}
+
+#custom-powerprofile {
+padding: 0 8px 0 4px;
+}
+
+/* Remaining Modules */
+#backlight,
+#wireplumber {
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+/* ensure the label inside the module doesn't collapse */
+#wireplumber .label {
+  min-width: 48px;
+  padding: 0 6px;
+}
+
+#wireplumber.muted {
+background-color: #8D7AAE;
+}
+
+#custom-swaync {
+padding: 0 10px 0 5px;
+font-size: 16px;
+color: #DDD5C4;
+}
+
+#battery.charging,
+#battery.plugged {
+background-color: #BFAA80;
+color: #2C2A24;
+}
+
+#battery.critical:not(.charging) {
+background-color: #B05A5A;
+color: #DDD5C4;
+animation: blink 0.5s steps(12) infinite alternate;
+}
+
+@keyframes blink {
+to {
+background-color: #3A372F;
+color: #DDD5C4;
+}
+}
