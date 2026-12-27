@@ -2,12 +2,13 @@
 # Run as a normal user with the desktop dependencies installed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-for script in install.sh config/*/scripts/*.sh; do bash -n "$script"; done
+for script in install.sh scripts/*.sh config/*/scripts/*.sh; do bash -n "$script"; done
 jq -e '.[0]["modules-left"]' config/waybar/config >/dev/null
 diff -u packages.txt <(cut -d' ' -f1 versions.txt)
 
 sandbox=$(mktemp -d)
 trap 'rm -rf -- "$sandbox"' EXIT
+real_home=$HOME
 export HOME="$sandbox/home" XDG_RUNTIME_DIR="$sandbox/run"
 export XDG_CONFIG_HOME="$HOME/.config" XDG_CACHE_HOME="$HOME/.cache"
 export XDG_DATA_HOME="$HOME/.local/share" XDG_STATE_HOME="$HOME/.local/state"
@@ -31,11 +32,21 @@ MOCK
 chmod +x "$sandbox"/bin/*
 bash install.sh --dry-run >/dev/null
 [[ -z $(ls -A "$HOME") ]]
+if [[ ! -e /usr/share/Kvantum/KvGnomeDark ]]; then
+    mkdir -p "$HOME/.local/opt/gruvbox/usr/share"
+    ln -s "$real_home/.local/opt/gruvbox/usr/share/Kvantum" "$HOME/.local/opt/gruvbox/usr/share/"
+fi
+if [[ ! -e /usr/share/icons/Papirus-Dark ]]; then
+    mkdir -p "$HOME/.local/share/icons"
+    ln -s "$real_home/.local/share/icons/Papirus-Dark" "$HOME/.local/share/icons/"
+fi
 echo '# local shell' > "$HOME/.bashrc"
 mkdir -p "$HOME/.config/kitty"
 echo old > "$HOME/.config/kitty/kitty.conf"
 echo untouched > "$HOME/.config/kitty/unrelated"
 bash install.sh
+[[ -x $HOME/.local/bin/wlogout && -s $HOME/.config/Kvantum/Gruvbox/Gruvbox.svg ]]
+[[ -f $HOME/.local/share/icons/Gruvbox-Papirus/48x48/places/folder.svg ]]
 grep -q '^pacman -Syu --needed hyprland ' "$HOME/commands"
 grep -qx 'systemctl enable NetworkManager bluetooth power-profiles-daemon' "$HOME/commands"
 grep -qx 'set org.gnome.desktop.interface color-scheme prefer-dark' "$HOME/commands"

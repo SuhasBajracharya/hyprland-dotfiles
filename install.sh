@@ -19,7 +19,7 @@ die() { echo "$*" >&2; exit 1; }
 mapfile -t packages < packages.txt
 if $full; then
     echo "Full Arch upgrade and package installation: ${packages[*]}"
-    echo 'Set Adwaita-dark and prefer-dark. Enable newly installed desktop services for the next boot.'
+    echo 'Build wlogout and install Bibata, Gruvbox GTK, Qt and Papirus themes. Enable newly installed desktop services for the next boot.'
     if ! $preview; then
         command -v pacman >/dev/null && command -v sudo >/dev/null || die 'Requires Arch Linux and sudo.'
         services=()
@@ -36,20 +36,38 @@ stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
 mkdir "$stage/.config"
 cp -R config/. "$stage/.config/"
+mkdir -p "$stage/.local/share"
+cp -R share/. "$stage/.local/share/"
+if ! $preview; then
+    python scripts/theme.py "$stage"
+    if $full; then bash scripts/extras.sh "$stage"; fi
+fi
 if $portable; then
     echo 'Using preferred display modes and unpinned workspaces.'
     echo 'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })' > "$stage/.config/hypr/monitors.lua"
     echo '-- No output assignments on this machine.' > "$stage/.config/hypr/workspaces.lua"
 fi
-if ! grep -Eq '^[^#]*starship[[:space:]]+init[[:space:]]+bash' "$HOME/.bashrc" 2>/dev/null; then
-    if [[ -f $HOME/.bashrc ]]; then
-        cp -p "$HOME/.bashrc" "$stage/.bashrc"
-    fi
+if [[ -f $HOME/.bashrc ]]; then
+    cp -p "$HOME/.bashrc" "$stage/.bashrc"
+else
+    touch "$stage/.bashrc"
+fi
+if ! grep -Eq '^[^#]*starship[[:space:]]+init[[:space:]]+bash' "$stage/.bashrc"; then
     cat >> "$stage/.bashrc" <<'BASHRC'
 
 # Hyprland dotfiles
 if [[ $- == *i* ]] && command -v starship >/dev/null; then
     eval "$(starship init bash)"
+fi
+BASHRC
+fi
+if ! grep -q '^[[:space:]]*fastfetch' "$stage/.bashrc"; then
+    cat >> "$stage/.bashrc" <<'BASHRC'
+
+# Show a compact system summary once per interactive Kitty terminal.
+if [[ $- == *i* && -n ${KITTY_WINDOW_ID:-} && -z ${GRUVBOX_FETCH_SHOWN:-} ]] && command -v fastfetch >/dev/null; then
+    export GRUVBOX_FETCH_SHOWN=1
+    fastfetch
 fi
 BASHRC
 fi
@@ -72,7 +90,10 @@ for rel in "${files[@]}"; do
         [[ $rel == *.sh && ! -x $dest ]] || continue
     fi
     changes+=("$rel")
-    echo "Install $dest"
+    case $rel in
+        .local/share/icons/*/*/*) ;;
+        *) echo "Install $dest" ;;
+    esac
 done
 echo "Ensure $HOME/Screenshots exists."
 $preview && exit 0
@@ -99,7 +120,7 @@ for rel in "${changes[@]}"; do
     mkdir -p "$(dirname "$dest")"
     tmp=$(mktemp "$dest.XXXXXX")
     cp -p -- "$stage/$rel" "$tmp"
-    if [[ $rel == *.sh ]]; then chmod u+x "$tmp"; fi
+    if [[ $rel == *.sh || $rel == .local/bin/* ]]; then chmod u+x "$tmp"; fi
     mv -fT -- "$tmp" "$dest"
 done
 
@@ -113,11 +134,13 @@ if $full; then
         settings=(dbus-run-session -- gsettings)
     fi
     schema=org.gnome.desktop.interface
-    for key in gtk-theme color-scheme; do
+    for key in gtk-theme color-scheme icon-theme cursor-theme; do
         old=$("${settings[@]}" get "$schema" "$key")
         printf 'gsettings set %q %q %q\n' "$schema" "$key" "$old" >> "$backup/restore-gtk.sh"
     done
-    "${settings[@]}" set "$schema" gtk-theme Adwaita-dark
+    "${settings[@]}" set "$schema" gtk-theme Gruvbox
+    "${settings[@]}" set "$schema" icon-theme Gruvbox-Papirus
+    "${settings[@]}" set "$schema" cursor-theme Bibata-Modern-Classic
     "${settings[@]}" set "$schema" color-scheme prefer-dark
 fi
 echo 'Installed. Log into a fresh Hyprland session or run start-hyprland from a TTY.'

@@ -1,0 +1,5 @@
+{"label":"lock","action":"hyprlock","text":"  Lock","keybind":"l"}
+{"label":"suspend","action":"~/.config/hypr/scripts/power.sh suspend","text":"  Sleep","keybind":"s"}
+{"label":"logout","action":"~/.config/hypr/scripts/power.sh logout","text":"󰍃  Log out","keybind":"e"}
+{"label":"restart","action":"~/.config/hypr/scripts/power.sh restart","text":"󰜉  Restart","keybind":"r"}
+{"label":"poweroff","action":"~/.config/hypr/scripts/power.sh poweroff","text":"  Shut down","keybind":"p"}

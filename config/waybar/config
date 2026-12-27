@@ -50,14 +50,15 @@
             "interval": 5,
             "tooltip": true,
             "exec-tooltip": "~/.config/waybar/scripts/powerprofile.sh tooltip",
-            "tooltip-format": "Power Profile: {} \nClick to cycle: Efficient → Normal → Overclocked"
+            "tooltip-format": "Power profile · click to cycle"
         },
         "custom/themeswitcher": {
             "format": "",
             "tooltip": true,
-            "tooltip-format": "Click to change theme",
+            "tooltip-format": "Next wallpaper · right click for random · middle click to choose",
             "on-click": "~/.config/waybar/scripts/theme-switcher.sh next",
-            "on-click-right": "~/.config/waybar/scripts/theme-switcher.sh random"
+            "on-click-right": "~/.config/waybar/scripts/theme-switcher.sh random",
+            "on-click-middle": "~/.config/waybar/scripts/theme-switcher.sh list"
         },
         "group/workspaces": {
             "orientation": "horizontal",
@@ -153,7 +154,8 @@
                 ]
             },
             "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-            "on-click-right": "pavucontrol"
+            "on-click-right": "pavucontrol",
+            "on-click-middle": "swaync-client -t"
         },
         "group/system": {
             "orientation": "horizontal",
@@ -207,7 +209,7 @@
                 "",
                 ""
             ],
-            "on-click": "if command -v wlogout >/dev/null; then wlogout; else notify-send \"Install wlogout to use the power menu\"; fi"
+            "on-click": "~/.config/hypr/scripts/power.sh"
         },
         "idle_inhibitor": {
             "format": "{icon}",
@@ -217,10 +219,22 @@
             }
         },
         "custom/swaync": {
-            "format": "",
+            "format": "{icon}",
             "exec": "swaync-client -swb",
             "on-click": "swaync-client --toggle-panel",
-            "interval": 0
+            "return-type": "json",
+            "format-icons": {
+                "none": "",
+                "notification": "󱅫",
+                "dnd-none": "",
+                "dnd-notification": "",
+                "inhibited-none": "",
+                "inhibited-notification": "",
+                "dnd-inhibited-none": "",
+                "dnd-inhibited-notification": "",
+                "default": ""
+            },
+            "on-click-right": "swaync-client -d"
         },
         "network": {
             "format-wifi": "{icon}",
@@ -234,13 +248,15 @@
                 "󰤢",
                 "󰤥",
                 "󰤨"
-            ]
+            ],
+            "on-click-right": "swaync-client -t"
         },
         "custom/bluetooth": {
             "format": "{}",
             "exec": "~/.config/waybar/scripts/bluetooth_status.sh",
             "interval": 5,
-            "on-click": "blueman-manager"
+            "on-click": "blueman-manager",
+            "on-click-right": "swaync-client -t"
         },
         "tray": {
             "icon-size": 14,

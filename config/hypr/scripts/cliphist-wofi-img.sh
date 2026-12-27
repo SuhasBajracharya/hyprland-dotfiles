@@ -26,7 +26,7 @@ menu() {
         if [[ -f $file && ! -v live[$file] ]]; then rm -f -- "$file"; fi
     done
 }
-choice=$(menu | wofi -I --dmenu --cache-file=/dev/null -Dimage_size=100 -Dynamic_lines=true) || exit 0
+choice=$(menu | wofi -I --dmenu -p Clipboard --cache-file=/dev/null -Dcolumns=1 -Dimage_size=100 -Dynamic_lines=true) || exit 0
 if [[ $choice == "img:$dir/"* ]]; then
     id=${choice##*/}
     id=${id%.png}

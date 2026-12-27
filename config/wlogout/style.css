@@ -1,0 +1,14 @@
+window { background: rgba(20,18,16,0.65); }
+button {
+    border-radius: 14px;
+    background: #2c2a24;
+    color: #ebdbb2;
+    border: 2px solid #665c54;
+    font: bold 19px "Iosevka Nerd Font";
+    box-shadow: none;
+    text-shadow: none;
+    outline: none;
+    transition: 140ms ease-in-out;
+}
+button:hover, button:focus { background: #3a372f; color: #fabd2f; border-color: #d08b57; }
+#poweroff:hover, #poweroff:focus { color: #fb4934; border-color: #cc241d; }

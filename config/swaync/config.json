@@ -1,0 +1,27 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right", "positionY": "top", "cssPriority": "user",
+  "layer": "overlay", "control-center-layer": "overlay",
+  "control-center-margin-top": 12, "control-center-margin-bottom": 12,
+  "control-center-margin-right": 12, "control-center-width": 408,
+  "notification-window-width": 390, "notification-grouping": true,
+  "timeout": 6, "timeout-low": 4, "timeout-critical": 0, "transition-time": 170,
+  "text-empty": "All caught up", "hide-on-action": true,
+  "widgets": ["title", "buttons-grid", "volume", "backlight", "dnd", "mpris", "notifications"],
+  "widget-config": {
+    "title": {"text":"Control center","clear-all-button":true,"button-text":"Clear all"},
+    "dnd": {"text":"Do not disturb"},
+    "volume": {"label":"  ", "show-per-app":true, "show-per-app-icon":true},
+    "backlight": {"label":"󰃠  ", "min":2},
+    "mpris": {"autohide":true},
+    "notifications": {"vexpand":true},
+    "buttons-grid": {"buttons-per-row": 3, "actions":[
+      {"label":"󰤨  Wi-Fi","command":"swaync-client -cp; kitty -e nmtui"},
+      {"label":"  Bluetooth","command":"swaync-client -cp; blueman-manager"},
+      {"label":"  Audio","command":"swaync-client -cp; pavucontrol"},
+      {"label":"󰸉  Wallpaper","command":"swaync-client -cp; ~/.config/waybar/scripts/theme-switcher.sh list"},
+      {"label":"  Lock","command":"swaync-client -cp; hyprlock"},
+      {"label":"  Power","command":"swaync-client -cp; ~/.config/hypr/scripts/power.sh"}
+    ]}
+  }
+}
