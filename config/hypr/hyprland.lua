@@ -334,6 +334,7 @@ hl.config({
 
 -- Session startup
 hl.on("hyprland.start", function()
+    hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
     hl.exec_cmd("waybar & swaync & hyprpaper")
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
     hl.exec_cmd("swayosd-server -s ~/.config/swayosd/style.css")

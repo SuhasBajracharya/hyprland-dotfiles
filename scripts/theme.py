@@ -70,7 +70,9 @@ for area,bg in {'View':'29,32,33','Window':'44,42,36','Button':'58,55,47',
 (share/'color-schemes').mkdir(parents=True)
 (share/'color-schemes/Gruvbox.colors').write_text(scheme+'[General]\nName=Gruvbox\nColorScheme=Gruvbox\n')
 merge('kdeglobals',kde)
-merge('dolphinrc',[('MainWindow','MenuBar','Disabled'),('IconsMode','PreviewSize','80'),
+# Dolphin's automatic palette can use light-mode text on Kvantum's dark views.
+merge('dolphinrc',[('UiSettings','ColorScheme','Gruvbox'),
+    ('MainWindow','MenuBar','Disabled'),('IconsMode','PreviewSize','80'),
     ('IconsMode','IconSize','64'),('KFileDialog Settings','Places Icons Auto-resize','false'),
     ('KFileDialog Settings','Places Icons Static Size','20')])
 p = cfg/'swaync/config.json'

@@ -44,7 +44,13 @@ echo '# local shell' > "$HOME/.bashrc"
 mkdir -p "$HOME/.config/kitty"
 echo old > "$HOME/.config/kitty/kitty.conf"
 echo untouched > "$HOME/.config/kitty/unrelated"
+mkdir -p "$HOME/.config/fastfetch"
+echo '{}' > "$HOME/.config/fastfetch/config.jsonc"
 bash install.sh
+grep -qx '{}' "$HOME/.config/fastfetch/config.jsonc"
+if grep -q fastfetch "$HOME/.bashrc"; then exit 1; fi
+[[ $(kreadconfig6 --file dolphinrc --group UiSettings --key ColorScheme) == Gruvbox ]]
+[[ -f $HOME/.local/share/color-schemes/Gruvbox.colors ]]
 [[ -x $HOME/.local/bin/wlogout && -s $HOME/.config/Kvantum/Gruvbox/Gruvbox.svg ]]
 [[ -f $HOME/.local/share/icons/Gruvbox-Papirus/48x48/places/folder.svg ]]
 grep -q '^pacman -Syu --needed hyprland ' "$HOME/commands"

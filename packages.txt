@@ -67,3 +67,4 @@ pkgconf
 gcc
 curl
 libarchive
+polkit-kde-agent

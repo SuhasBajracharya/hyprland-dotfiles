@@ -61,16 +61,6 @@ if [[ $- == *i* ]] && command -v starship >/dev/null; then
 fi
 BASHRC
 fi
-if ! grep -q '^[[:space:]]*fastfetch' "$stage/.bashrc"; then
-    cat >> "$stage/.bashrc" <<'BASHRC'
-
-# Show a compact system summary once per interactive Kitty terminal.
-if [[ $- == *i* && -n ${KITTY_WINDOW_ID:-} && -z ${GRUVBOX_FETCH_SHOWN:-} ]] && command -v fastfetch >/dev/null; then
-    export GRUVBOX_FETCH_SHOWN=1
-    fastfetch
-fi
-BASHRC
-fi
 
 # Install the entry point last so the Lua modules are already available.
 main=.config/hypr/hyprland.lua
