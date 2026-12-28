@@ -53,6 +53,7 @@ def merge(name,entries):
         subprocess.run(['kwriteconfig6','--file',str(out),'--group',group,'--key',key,value],check=True)
 
 kde = [('Icons','Theme','Gruvbox-Papirus'),('General','ColorScheme','Gruvbox'),
+       ('General','TerminalApplication','kitty'),('General','TerminalService','kitty.desktop'),
        ('KDE','widgetStyle','kvantum'),('Toolbar style','ToolButtonStyle','IconOnly')]
 scheme = ''
 for area,bg in {'View':'29,32,33','Window':'44,42,36','Button':'58,55,47',

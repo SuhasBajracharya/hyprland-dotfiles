@@ -50,6 +50,8 @@ bash install.sh
 grep -qx '{}' "$HOME/.config/fastfetch/config.jsonc"
 if grep -q fastfetch "$HOME/.bashrc"; then exit 1; fi
 [[ $(kreadconfig6 --file dolphinrc --group UiSettings --key ColorScheme) == Gruvbox ]]
+[[ $(kreadconfig6 --file kdeglobals --group General --key TerminalApplication) == kitty ]]
+[[ $(kreadconfig6 --file kdeglobals --group General --key TerminalService) == kitty.desktop ]]
 [[ -f $HOME/.local/share/color-schemes/Gruvbox.colors ]]
 [[ -x $HOME/.local/bin/wlogout && -s $HOME/.config/Kvantum/Gruvbox/Gruvbox.svg ]]
 [[ -f $HOME/.local/share/icons/Gruvbox-Papirus/48x48/places/folder.svg ]]
